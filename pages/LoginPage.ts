@@ -1,44 +1,51 @@
-import {Page , Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 
 export class LoginPage {
-    readonly page: Page;
-    readonly usernameInput: Locator;
-    readonly passwordInput: Locator;
-    readonly loginButton: Locator;
-    readonly dashboardTitle: Locator;
+  readonly page: Page;
 
-    constructor(page:Page){
-        // Construtor Default do objetos
-        this.page = page;
+  // Elems Fixos da Tela
+  readonly usernameInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginButton: Locator;
+  readonly dashboardTitle: Locator;
+  readonly alertBanner: Locator;
 
-        this.usernameInput = page.locator (
-            'input[name="username"]'
-        );
+  constructor(page: Page) {
+    this.page = page;
 
-        this.passwordInput = page.locator(
-            'input[name="password"]'
-        );
-        
-        this.loginButton = page.locator(
-            'button[type="submit"]'
-        )
+    // Locators focados em acessibilidade e resiliência
+    this.usernameInput = page.getByPlaceholder('Username');
+    this.passwordInput = page.getByPlaceholder('Password');
+    this.loginButton = page.getByRole('button', { name: 'Login' });
+    
+    // Locators do OrangeHRM (OXD Design System)
+    this.dashboardTitle = page.locator('.oxd-topbar-header-title');
+    this.alertBanner = page.locator('.oxd-alert-content-text');
+  }
 
-        this.dashboardTitle = page.locator(
-            'h6'
-        );
+  /**
+   * Navega para a página de Login do OrangeHRM
+   */
+  async open(): Promise<void> {
+    await this.page.goto('https://opensource-demo.orangehrmlive.com/', {
+      waitUntil: 'domcontentloaded',
+    });
+  }
 
+  /**
+   * Executa o fluxo de autenticação completo
+   */
+  async login(username?: string, password?: string): Promise<void> {
+    if (username) await this.usernameInput.fill(username);
+    if (password) await this.passwordInput.fill(password);
+    await this.loginButton.click();
+  }
 
-    };
-
-    async open() {
-        await this.page.goto(
-            'https://opensource-demo.orangehrmlive.com/'
-        );
-    }
-
-    async login(username:string,password:string){
-        await this.usernameInput.fill(username);
-        await this.passwordInput.fill(password);
-        await this.loginButton.click();
-    }
+  /**
+   * Retorna o locator da mensagem de erro filtrando dinamicamente pelo texto esperado.
+   * Exemplo de uso: await expect(loginPage.getErrorMessage('Invalid credentials')).toBeVisible();
+   */
+  getErrorMessage(message: string): Locator {
+    return this.alertBanner.filter({ hasText: message });
+  }
 }

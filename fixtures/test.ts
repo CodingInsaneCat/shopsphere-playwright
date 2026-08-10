@@ -8,7 +8,6 @@ type Pages = {
 
 };
 
-
 export const test = base.extend<Pages>({
 
     loginPage: async ({ page }, use) => {
@@ -18,7 +17,6 @@ export const test = base.extend<Pages>({
         );
 
     },
-
 });
 
 
