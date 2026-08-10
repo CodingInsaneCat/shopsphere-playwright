@@ -1,22 +1,22 @@
 # 🚀 OrangeHRM Playwright Automation
 
-Framework de automação E2E criado com **Playwright + TypeScript** para testes da aplicação OrangeHRM.
+End-to-end automation framework built with **Playwright + TypeScript** for testing the OrangeHRM application.
 
-O projeto segue uma arquitetura baseada em boas práticas utilizadas em times de QA Automation/SDET, utilizando Page Objects, Fixtures e separação de dados para facilitar manutenção e evolução da suíte de testes.
+This project follows QA Automation / SDET best practices, using **Page Object Model**, **Fixtures**, and **test data separation** to keep the framework clean, scalable, and easy to maintain.
 
 ---
 
-## 🛠️ Stack
+## 🛠️ Tech Stack
 
 * 🎭 Playwright
 * 📘 TypeScript
 * 🟢 Node.js
 * 📦 npm
-* 🔄 GitHub Actions (em evolução)
+* 🔄 Git & GitHub
 
 ---
 
-## 📁 Estrutura do projeto
+## 📁 Project Structure
 
 ```text
 orangehrm-playwright
@@ -43,39 +43,39 @@ orangehrm-playwright
 
 ---
 
-## 🏗️ Arquitetura
+## 🏗️ Architecture
 
 ### 📄 Tests
 
-Local onde ficam os cenários de teste.
+Contains the test scenarios and business flows.
 
-Exemplo:
+Example:
 
 ```text
 tests/e2e/login.spec.ts
 ```
 
-Responsável por validar os fluxos da aplicação sem conhecer detalhes de implementação.
+Tests are responsible for validating application behavior without handling implementation details.
 
 ---
 
 ### 🖥️ Page Objects
 
-Centraliza os elementos e ações das páginas.
+Page Objects centralize page interactions and selectors.
 
-Exemplo:
+Example:
 
 ```text
 pages/LoginPage.ts
 ```
 
-Mantém:
+Responsibilities:
 
 * Locators
-* Ações da página
-* Métodos reutilizáveis
+* Page actions
+* Reusable methods
 
-Exemplo:
+Example:
 
 ```typescript
 await loginPage.login(username, password);
@@ -85,12 +85,18 @@ await loginPage.login(username, password);
 
 ### 🧩 Fixtures
 
-Gerenciamento das dependências utilizadas nos testes.
+Fixtures manage and provide reusable dependencies across tests.
 
-Permite utilizar Page Objects diretamente:
+Instead of creating Page Objects manually:
 
 ```typescript
-test('login', async ({ loginPage }) => {
+const loginPage = new LoginPage(page);
+```
+
+Tests can receive them directly:
+
+```typescript
+test('login successfully', async ({ loginPage }) => {
 
     await loginPage.open();
 
@@ -101,67 +107,67 @@ test('login', async ({ loginPage }) => {
 
 ### 📚 Test Data
 
-Dados utilizados durante a execução dos testes.
+Stores reusable test information.
 
-Exemplo:
+Example:
 
 ```text
 data/users.ts
 ```
 
-Centraliza usuários e informações de teste, evitando dados espalhados pelos cenários.
+Keeps credentials and test data separated from test scenarios.
 
 ---
 
 ### 💬 Messages
 
-Mensagens esperadas da aplicação ficam centralizadas.
+Stores expected application messages.
 
-Exemplo:
+Example:
 
 ```text
 data/messages.ts
 ```
 
-Evita valores fixos dentro dos testes e facilita manutenção.
+Avoids hardcoded validations inside tests and makes maintenance easier.
 
 ---
 
-# ▶️ Executando o projeto
+# ▶️ Running the Project
 
-## Instalar dependências
+## Install dependencies
 
 ```bash
 npm install
 ```
 
-## Instalar browsers do Playwright
+## Install Playwright browsers
 
 ```bash
 npx playwright install
 ```
 
-## Executar testes
+## Run tests
 
-Modo padrão:
+Default mode:
 
 ```bash
 npx playwright test
 ```
 
-Modo visual:
+UI Mode:
 
 ```bash
 npx playwright test --ui
 ```
 
-Modo debug:
+Debug mode:
 
 ```bash
 npx playwright test --debug
 ```
 
-Executar mostrando o navegador:
+Run with browser visible:
 
 ```bash
 npx playwright test --headed
@@ -169,32 +175,38 @@ npx playwright test --headed
 
 ---
 
-# ✅ Cenários automatizados
+# ✅ Automated Scenarios
 
-## Login
+## Authentication
 
-* ✅ Login realizado com sucesso
-* 🚧 Login com credenciais inválidas
-* 🚧 Logout
-
----
-
-# 📌 Próximos passos
-
-* [ ] Criar novos Page Objects
-* [ ] Adicionar testes de API
-* [ ] Criar massa de dados dinâmica com Faker
-* [ ] Adicionar relatórios com Allure
-* [ ] Configurar pipeline CI/CD
-* [ ] Executar testes via Docker
-* [ ] Adicionar execução paralela
+* ✅ Successful login
+* 🚧 Invalid login
+* 🚧 Logout flow
 
 ---
 
-## 🎯 Objetivo
+# 📌 Roadmap
 
-Criar um framework de automação escalável aplicando conceitos utilizados em ambientes reais de QA Automation/SDET, priorizando organização, reutilização e facilidade de manutenção.
+* [ ] Add more Page Objects
+* [ ] Add API testing
+* [ ] Add dynamic test data with Faker
+* [ ] Add Allure reporting
+* [ ] Configure CI/CD pipeline
+* [ ] Add Docker execution
+* [ ] Enable parallel execution
+* [ ] Add environment management
 
 ---
 
-👨‍💻 Desenvolvido como projeto de estudo e evolução contínua em automação de testes.
+# 🎯 Goal
+
+Build a scalable automation framework applying real-world QA Automation/SDET concepts, focusing on:
+
+* Clean architecture
+* Reusability
+* Maintainability
+* Easy test expansion
+
+---
+
+👨‍💻 Built as a continuous learning project focused on Playwright automation and software quality engineering.
